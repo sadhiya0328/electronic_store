@@ -1,16 +1,16 @@
-<?php
-include "config/db.php"; // Make sure db.php defines $pdo
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // Get and sanitize form data
-    $name = isset($_POST['name']) ? htmlspecialchars($_POST['name']) : '';
-    $category = isset($_POST['category']) ? htmlspecialchars($_POST['category']) : '';
-    $price = isset($_POST['price']) ? (float) $_POST['price'] : 0;
-    $stock = isset($_POST['stock']) ? htmlspecialchars($_POST['stock']) : '';
-    $description = isset($_POST['description']) ? htmlspecialchars($_POST['description']) : '';
+<?php 
+include "config/database.php";
 
-    // Check if image is uploaded
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name        = isset($_POST["name"]) ? htmlspecialchars($_POST["name"]) : "";
+    $category    = isset($_POST["category"]) ? htmlspecialchars($_POST["category"]) : "";
+    $price       = isset($_POST["price"]) ? htmlspecialchars($_POST["price"]) : "";
+    $stock       = isset($_POST["stock"]) ? htmlspecialchars($_POST["stock"]) : "";
+    $description = isset($_POST["description"]) ? htmlspecialchars($_POST["description"]) : "";
+
+    $uploadPath = null; 
     if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
         $image = $_FILES['image'];
         $imageName = $image['name'];
@@ -19,50 +19,46 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $imageExt = strtolower(pathinfo($imageName, PATHINFO_EXTENSION));
         $allowedExts = ['jpg', 'jpeg', 'png', 'gif'];
 
-        // Validate extension
         if (!in_array($imageExt, $allowedExts)) {
             die("Only JPG, JPEG, PNG, and GIF files are allowed.");
         }
 
-        // Validate size (max 2MB)
-        if ($imageSize > 2 * 1024 * 1024) {
+        
+        if ($imageSize > 2 * 1024 * 1024) { 
             die("Image size must be less than 2MB.");
         }
 
-        // Create unique image name
+        
         $newImageName = uniqid() . "." . $imageExt;
 
-        // Upload directory
+        
         $uploadDir = "uploads/";
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+
         $uploadPath = $uploadDir . $newImageName;
 
-        // Make sure uploads folder exists
-        if (!is_dir($uploadDir)) {
-            mkdir($uploadDir, 0755, true);
+        
+        if (!move_uploaded_file($imageTmpPath, $uploadPath)) {
+            die("Error uploading image.");
         }
-
-        // Move the uploaded file
-        if (move_uploaded_file($imageTmpPath, $uploadPath)) {
-            try {
-                // Insert into database
-                $stmt = $pdo->prepare("INSERT INTO users (name, category, price, image, stock, description) VALUES (?, ?, ?, ?, ?, ?)");
-                $stmt->execute([$name, $category, $price, $stock, $description, $uploadPath]);
-
-                // Redirect to index.php after successful insert
-                header("Location: index.php");
-                exit();
-
-            } catch (PDOException $e) {
-                die("Database Error: " . $e->getMessage());
-            }
-        } else {
-            die("Failed to upload image.");
-        }
-
     } else {
         die("Image is required.");
     }
 
+    
+    try {
+        $sql = "INSERT INTO users (name, category, price, stock, description, image) 
+                VALUES (?, ?, ?, ?, ?, ?)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$name, $category, $price, $stock, $description, $uploadPath]);
+
+        header("Location: index.php");
+        exit(); 
+    } catch (PDOException $e) {
+        die("Database Error: " . $e->getMessage());
+    }
 } else {
     die("Invalid request.");
 }

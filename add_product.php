@@ -1,3 +1,5 @@
+
+
 <?php 
 include 'includes/header.php';
 ?>
@@ -35,29 +37,29 @@ include 'includes/header.php';
                 class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
         </div>
 
+        <div>
+            <label for="price" class="block text-sm font-medium text-gray-700">Stock</label>
+            <input type="number" name="stock" id="stock" required
+                class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+        
+        <div>
+            <label for="price" class="block text-sm font-medium text-gray-700">Description</label>
+            <input type="text" name="description" id="description" required
+                class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+
         <!-- Image -->
         <div>
             <label for="image" class="block text-sm font-medium text-gray-700">Image</label>
             <input type="file" name="image" id="image" accept="image/*" required
                 class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm file:bg-gray-100 file:border file:border-gray-300 file:rounded file:px-3 file:py-2 focus:ring-indigo-500 focus:border-indigo-500">
         </div>
-        <!-- Stock -->
-       <div>
-        <label for="image" class="block text-sm font-medium text-gray-700">Stock</label>
-        <input type="number" name="stock" id="stock" required
-            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-       </div>
-       <!--description-->
-         <div>
-       <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
-       <input type="text" name="description" id="description" required
-           class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">   
-        </div>
 
         <!-- Submit Button -->
         <div>
             <button type="submit"
-                class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition">
+                class="w-full bg-pink-600 text-white py-2 px-4 rounded-md hover:bg-[#B8B8FF] transition">
                 Submit
             </button>
         </div>
